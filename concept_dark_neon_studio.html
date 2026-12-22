@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept: Dark Neon Studio | Comicam</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090C12',
+            panel: '#121722',
+            glass: '#1A2232',
+            'glass-border': '#2A354D',
+            cyan: '#22D3EE',
+            'cyan-deep': '#083344',
+            lime: '#A3E635',
+            'lime-deep': '#1A2E05',
+            magenta: '#F472B6',
+            ink: '#F8FAFC',
+            muted: '#94A3B8',
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+
+<style id='comicam-theme-refresh'>
+
+/* COMICAM LIGHT — visual layer only; original markup and JS interactions retained */
+:root{color-scheme:light;--cc-bg:#fffaf0;--cc-surface:#ffffff;--cc-ink:#20152e;--cc-muted:#756b7d;--cc-primary:#6d28d9;--cc-secondary:#ffca28;--cc-pop:#ff4f70;--cc-border:#eadff5;--cc-shadow:0 12px 34px rgba(66,35,100,.10)}
+html,body{background:#fffaf0!important;color:var(--cc-ink)!important}
+body{background-image:radial-gradient(ellipse at 8% 0%,rgba(255,207,74,.18),transparent 30%),radial-gradient(ellipse at 100% 10%,rgba(186,145,255,.16),transparent 28%)!important}
+header,nav,[role=tablist]{backdrop-filter:blur(18px)}
+header{border-color:var(--cc-border)!important}
+.bg-obsidian,.bg-paper,.bg-light-background,.bg-light-surface{background-color:var(--cc-bg)!important}
+.bg-panel,.bg-glass,.bg-light-surface-container,.bg-light-surface-container-low,.bg-light-surface-container-lowest{background-color:var(--cc-surface)!important}
+.text-ink,.text-white,.text-light-on-surface,.text-light-on-background{color:var(--cc-ink)!important}
+.text-muted,.text-light-on-surface-variant{color:var(--cc-muted)!important}
+.border-glass-border,.border-ink,.border-light-outline-variant{border-color:var(--cc-border)!important}
+.bg-cyan,.bg-zap,.bg-light-primary,.bg-light-primary-container{background:linear-gradient(135deg,#7c3aed,#a855f7)!important;color:white!important}
+.text-cyan,.text-coral,.text-light-primary{color:var(--cc-primary)!important}
+.bg-cream{background:#fff1c2!important}
+button{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+button:hover{filter:saturate(1.12);transform:translateY(-1px)}
+button[class*=bg-],a[class*=bg-]{box-shadow:0 5px 0 rgba(39,20,57,.12),0 10px 22px rgba(109,40,217,.12)}
+.rounded-xl,.rounded-2xl,.rounded-3xl{box-shadow:var(--cc-shadow)}
+input,textarea,select{background:#fff!important;color:var(--cc-ink)!important;border-color:var(--cc-border)!important}
+.shadow-comic,.shadow-comic-sm{box-shadow:4px 4px 0 #21152d!important}
+.bg-paper{background-color:#fffaf0!important}
+
+</style>
+<style id="comicam-android-board">:root{color-scheme:light}html,body{min-height:100%;background:#e9e5ef!important}body{margin:0!important;min-height:100vh!important;padding:58px 24px 42px!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;position:relative!important;background-image:radial-gradient(circle at 18% 8%,#fff,transparent 28%),radial-gradient(circle at 82% 80%,#d7c7f7,transparent 34%)!important}body:before{content:"COMICAM / ANDROID APP CONCEPT";position:absolute;top:22px;left:28px;font:800 11px Inter,Arial;letter-spacing:.18em;color:#675d73}body:after{content:"LIGHT THEME • 390 × 844";position:absolute;top:22px;right:28px;font:700 10px Inter,Arial;letter-spacing:.12em;color:#8b8294}body>div:first-child,body>main.app{width:390px!important;max-width:390px!important;height:min(844px,calc(100vh - 118px))!important;min-height:650px!important;max-height:844px!important;margin:0 auto!important;position:relative!important;overflow:hidden!important;border:9px solid #17141c!important;border-radius:43px!important;background:#fffaf1!important;box-shadow:0 0 0 1px #fff,0 24px 70px #24163b35!important}body>div:first-child{padding-top:18px!important}body>div:first-child>div{min-height:100%!important;max-height:100%!important;overflow:auto!important;scrollbar-width:none}body>div:first-child>div::-webkit-scrollbar{display:none}nav[aria-label="Main navigation"]{position:absolute!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important}img{display:block;max-width:100%;object-fit:cover}.bg-light-primary,.bg-light-primary-container,.bg-cobalt,.bg-cyan{background:linear-gradient(135deg,#7041d8,#a45cf5)!important;color:#fff!important}.text-light-primary,.text-cobalt{color:#7041d8!important}@media(max-width:480px){body{padding:40px 8px 16px!important}body:before{top:14px;left:12px;font-size:8px}body:after{top:14px;right:12px;font-size:8px}body>div:first-child,body>main.app{width:min(390px,100%)!important;border-width:6px!important;border-radius:34px!important;height:calc(100vh - 74px)!important}}</style></head>
+<body class="bg-obsidian text-ink font-body antialiased min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile App Shell (390px) -->
+  <div class="w-full max-w-[390px] min-h-[884px] bg-obsidian flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Floating HUD Header -->
+    <header class="sticky top-0 z-20 bg-obsidian/90 backdrop-blur-md border-b border-glass-border px-4 py-2.5 flex items-center justify-between gap-2">
+      <button type="button" id="flash-btn" aria-label="Toggle camera flash" onclick="toggleFlash()" class="w-10 h-10 rounded-full bg-glass border border-glass-border text-ink flex items-center justify-center hover:border-cyan transition-colors">
+        <span id="flash-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">flash_off</span>
+      </button>
+
+      <!-- Mode Switcher Pill -->
+      <div role="tablist" aria-label="Create mode" class="inline-flex p-1 rounded-full bg-panel border border-glass-border gap-1">
+        <button role="tab" id="tab-camera" aria-selected="true" onclick="setMode(&#39;camera&#39;)" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-cyan text-obsidian font-display text-xs font-bold tracking-wide transition-all">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
+          <span>CAM</span>
+        </button>
+        <button role="tab" id="tab-studio" aria-selected="false" onclick="setMode(&#39;studio&#39;)" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-muted hover:text-ink font-display text-xs font-bold tracking-wide transition-all">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+          <span>AI LAB</span>
+        </button>
+      </div>
+
+      <button type="button" aria-label="Flip camera" onclick="showToast(&#39;Front / Rear camera flipped&#39;)" class="w-10 h-10 rounded-full bg-glass border border-glass-border text-ink flex items-center justify-center hover:border-cyan transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flip_camera_ios</span>
+      </button>
+    </header>
+
+    <!-- Main Viewfinder & AI Lens Studio -->
+    <main class="flex-1 px-3 pt-3 pb-[88px] flex flex-col gap-3">
+
+      <!-- Full-Bleed Cinema Viewfinder -->
+      <section aria-label="Live AI camera viewfinder" class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border border-glass-border bg-panel shadow-[0_0_32px_rgba(34,211,238,0.12)]">
+        <img id="preview-after-img" src="assets/studio-before-after.svg" alt="AI transformed video frame" class="absolute inset-0 w-full h-full object-cover">
+
+        <div id="preview-before-wrap" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 0% 0 0);">
+          <img id="preview-before-img" src="assets/comic-style-card.svg" alt="Live camera feed" class="absolute inset-0 w-full h-full object-cover">
+        </div>
+
+        <!-- Subtle Cinema Viewfinder Corner Reticles -->
+        <div class="pointer-events-none absolute inset-3">
+          <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-cyan/70 rounded-tl-md"></div>
+          <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-cyan/70 rounded-tr-md"></div>
+          <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-cyan/70 rounded-bl-md"></div>
+          <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-cyan/70 rounded-br-md"></div>
+        </div>
+
+        <!-- Split Divider (AI Lab Mode) -->
+        <div id="split-divider" hidden class="absolute top-0 bottom-0 w-0.5 bg-cyan pointer-events-none shadow-[0_0_12px_#22D3EE]" style="left: 50%;">
+          <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian border-2 border-cyan flex items-center justify-center text-cyan">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+          </div>
+        </div>
+
+        <input id="split-slider" hidden type="range" min="0" max="100" value="50" aria-label="Before and after split slider" oninput="updateSplit(this.value)" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10">
+
+        <!-- Top HUD Overlay -->
+        <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-20 pointer-events-none">
+          <div class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-glass-border flex items-center gap-2 pointer-events-auto">
+            <span class="w-2 h-2 rounded-full bg-lime shadow-[0_0_8px_#A3E635]"></span>
+            <span id="hud-status" class="font-mono text-[11px] font-semibold tracking-wider text-ink">LIVE • 60FPS</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 pointer-events-auto">
+            <span id="active-lens-badge" class="px-2.5 py-1 rounded-full bg-cyan-deep/90 border border-cyan/40 text-cyan font-mono text-[11px] font-semibold">
+              NEON MANGA
+            </span>
+            <button type="button" aria-label="Effect specs" onclick="showToast(&#39;Neon Manga: Real-time ink &amp; cel-shade pass&#39;)" class="w-8 h-8 rounded-full bg-obsidian/80 backdrop-blur-md border border-glass-border text-ink flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Shutter Bar (Camera Mode) -->
+        <div id="camera-shutter-bar" class="absolute inset-x-4 bottom-4 z-20 flex items-center justify-between">
+          <button type="button" aria-label="Upload from gallery" onclick="setMode(&#39;studio&#39;); showToast(&#39;Clip loaded from gallery&#39;)" class="w-11 h-11 rounded-xl bg-obsidian/80 backdrop-blur-md border border-glass-border text-ink flex items-center justify-center hover:border-cyan transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+          </button>
+
+          <!-- Glowing Neon Shutter -->
+          <button type="button" id="shutter-btn" aria-label="Capture video" onclick="triggerTransform()" class="w-16 h-16 rounded-full p-1 bg-gradient-to-tr from-cyan via-lime to-magenta shadow-[0_0_24px_rgba(34,211,238,0.45)] active:scale-95 transition-transform">
+            <span class="w-full h-full rounded-full bg-obsidian flex items-center justify-center">
+              <span class="w-11 h-11 rounded-full bg-ink flex items-center justify-center text-obsidian">
+                <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">videocam</span>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" aria-label="Open AI split preview" onclick="setMode(&#39;studio&#39;)" class="w-11 h-11 rounded-xl bg-obsidian/80 backdrop-blur-md border border-cyan/50 text-cyan flex items-center justify-center hover:bg-cyan-deep/60 transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+          </button>
+        </div>
+
+        <!-- Bottom Overlay (AI Lab Mode) -->
+        <div id="studio-bottom-overlay" hidden class="absolute inset-x-3 bottom-3 z-20 flex items-center justify-between gap-2">
+          <div class="inline-flex p-1 rounded-full bg-obsidian/85 backdrop-blur-md border border-glass-border gap-1">
+            <button type="button" onclick="updateSplit(100)" class="px-2.5 py-1 rounded-full text-[11px] font-mono text-muted hover:text-ink">RAW</button>
+            <button type="button" onclick="updateSplit(50)" class="px-2.5 py-1 rounded-full bg-cyan text-obsidian text-[11px] font-mono font-semibold">SPLIT</button>
+            <button type="button" onclick="updateSplit(0)" class="px-2.5 py-1 rounded-full text-[11px] font-mono text-muted hover:text-ink">AI</button>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-obsidian/85 border border-glass-border font-mono text-[11px] text-lime">00:14</span>
+        </div>
+      </section>
+
+      <!-- Visual AI Lens Carousel -->
+      <section aria-label="AI Lenses" class="flex flex-col gap-2">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="font-display text-sm font-bold tracking-wide text-ink">AI LENSES</h2>
+          <span class="font-mono text-[11px] text-cyan">6 STYLES READY</span>
+        </div>
+
+        <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" onclick="selectLens(&#39;Neon Manga&#39;, &#39;../../images/studio_after_anime.jpg&#39;, this)" class="lens-card shrink-0 w-20 rounded-xl p-1 bg-panel border-2 border-cyan shadow-[0_0_12px_rgba(34,211,238,0.25)] flex flex-col items-center gap-1">
+            <img src="assets/studio-before-after.svg" alt="Neon Manga lens" class="w-full h-14 object-cover rounded-lg">
+            <span class="font-display text-[11px] font-semibold text-cyan truncate w-full text-center">Manga</span>
+          </button>
+
+          <button type="button" onclick="selectLens(&#39;Golden Comic&#39;, &#39;../../images/studio_after_comic.jpg&#39;, this)" class="lens-card shrink-0 w-20 rounded-xl p-1 bg-panel border border-glass-border flex flex-col items-center gap-1 hover:border-cyan/60">
+            <img src="assets/hero-comic.svg" alt="Golden Comic lens" class="w-full h-14 object-cover rounded-lg">
+            <span class="font-display text-[11px] font-medium text-muted truncate w-full text-center">Comic</span>
+          </button>
+
+          <button type="button" onclick="selectLens(&#39;Hero Ink&#39;, &#39;../../images/studio_after_superhero.jpg&#39;, this)" class="lens-card shrink-0 w-20 rounded-xl p-1 bg-panel border border-glass-border flex flex-col items-center gap-1 hover:border-cyan/60">
+            <img src="assets/avatar-leo.svg" alt="Hero Ink lens" class="w-full h-14 object-cover rounded-lg">
+            <span class="font-display text-[11px] font-medium text-muted truncate w-full text-center">Hero</span>
+          </button>
+
+          <button type="button" onclick="selectLens(&#39;Cyber Pop&#39;, &#39;../../images/reel_anime_dancer.jpg&#39;, this)" class="lens-card shrink-0 w-20 rounded-xl p-1 bg-panel border border-glass-border flex flex-col items-center gap-1 hover:border-cyan/60">
+            <img src="assets/anime-reel.svg" alt="Cyber Pop lens" class="w-full h-14 object-cover rounded-lg">
+            <span class="font-display text-[11px] font-medium text-muted truncate w-full text-center">Cyber</span>
+          </button>
+
+          <button type="button" onclick="selectLens(&#39;Fantasy Glow&#39;, &#39;../../images/reel_fantasy_forest.jpg&#39;, this)" class="lens-card shrink-0 w-20 rounded-xl p-1 bg-panel border border-glass-border flex flex-col items-center gap-1 hover:border-cyan/60">
+            <img src="assets/fantasy-reel.svg" alt="Fantasy Glow lens" class="w-full h-14 object-cover rounded-lg">
+            <span class="font-display text-[11px] font-medium text-muted truncate w-full text-center">Fantasy</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Action Dock -->
+      <section class="flex items-center gap-2">
+        <button type="button" onclick="triggerTransform()" class="flex-1 h-12 rounded-full bg-gradient-to-r from-cyan to-lime text-obsidian font-display text-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(34,211,238,0.28)] active:scale-[0.98] transition-transform">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+          <span>Transform Clip</span>
+        </button>
+
+        <button type="button" onclick="showToast(&#39;Saved to AI Vault&#39;)" class="h-12 px-4 rounded-full bg-glass border border-glass-border text-ink font-display text-xs font-semibold flex items-center gap-1.5 hover:border-cyan transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+          <span>Vault</span>
+        </button>
+
+        <a href="publish_share.html" aria-label="Publish and share" class="w-12 h-12 rounded-full bg-glass border border-glass-border text-ink flex items-center justify-center hover:border-lime hover:text-lime transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">ios_share</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" hidden class="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-glass border border-cyan/50 text-ink font-mono text-xs shadow-lg whitespace-nowrap"></div>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 w-full max-w-[390px] z-30 bg-panel/95 backdrop-blur-md border-t border-glass-border grid grid-cols-5 items-center min-h-[68px] px-1">
+      <a href="discover.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+        <span class="text-[11px] font-medium">Discover</span>
+      </a>
+      <a href="reels.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">smart_display</span>
+        <span class="text-[11px] font-medium">Reels</span>
+      </a>
+      <a href="concept_dark_neon_studio.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1.5 text-cyan">
+        <span class="w-11 h-8 rounded-full bg-cyan-deep border border-cyan/50 flex items-center justify-center shadow-[0_0_12px_rgba(34,211,238,0.3)]">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">photo_camera</span>
+        </span>
+        <span class="text-[11px] font-semibold">Create</span>
+      </a>
+      <a href="activity.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+        <span class="text-[11px] font-medium">Activity</span>
+      </a>
+      <a href="my_profile.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-muted hover:text-ink">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="text-[11px] font-medium">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let flashOn = false;
+
+    function toggleFlash() {
+      flashOn = !flashOn;
+      document.getElementById('flash-icon').textContent = flashOn ? 'flash_on' : 'flash_off';
+      showToast(flashOn ? 'Flash ON' : 'Flash OFF');
+    }
+
+    function setMode(mode) {
+      const isCam = mode === 'camera';
+      const camTab = document.getElementById('tab-camera');
+      const studioTab = document.getElementById('tab-studio');
+
+      camTab.setAttribute('aria-selected', isCam ? 'true' : 'false');
+      studioTab.setAttribute('aria-selected', isCam ? 'false' : 'true');
+
+      if (isCam) {
+        camTab.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-cyan text-obsidian font-display text-xs font-bold tracking-wide transition-all';
+        studioTab.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-muted hover:text-ink font-display text-xs font-bold tracking-wide transition-all';
+        document.getElementById('camera-shutter-bar').hidden = false;
+        document.getElementById('studio-bottom-overlay').hidden = true;
+        document.getElementById('split-divider').hidden = true;
+        document.getElementById('split-slider').hidden = true;
+        document.getElementById('preview-before-wrap').style.clipPath = 'inset(0 0% 0 0)';
+        document.getElementById('hud-status').textContent = 'LIVE • 60FPS';
+      } else {
+        studioTab.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-cyan text-obsidian font-display text-xs font-bold tracking-wide transition-all';
+        camTab.className = 'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-muted hover:text-ink font-display text-xs font-bold tracking-wide transition-all';
+        document.getElementById('camera-shutter-bar').hidden = true;
+        document.getElementById('studio-bottom-overlay').hidden = false;
+        document.getElementById('split-divider').hidden = false;
+        document.getElementById('split-slider').hidden = false;
+        updateSplit(50);
+        document.getElementById('hud-status').textContent = 'AI SPLIT';
+      }
+    }
+
+    function updateSplit(val) {
+      const rightInset = 100 - Number(val);
+      document.getElementById('preview-before-wrap').style.clipPath = `inset(0 ${rightInset}% 0 0)`;
+      document.getElementById('split-divider').style.left = `${val}%`;
+    }
+
+    function selectLens(name, imgSrc, btn) {
+      document.getElementById('preview-after-img').src = imgSrc;
+      document.getElementById('active-lens-badge').textContent = name.toUpperCase();
+      document.querySelectorAll('.lens-card').forEach(el => {
+        el.className = 'lens-card shrink-0 w-20 rounded-xl p-1 bg-panel border border-glass-border flex flex-col items-center gap-1 hover:border-cyan/60';
+        el.querySelector('span').className = 'font-display text-[11px] font-medium text-muted truncate w-full text-center';
+      });
+      btn.className = 'lens-card shrink-0 w-20 rounded-xl p-1 bg-panel border-2 border-cyan shadow-[0_0_12px_rgba(34,211,238,0.25)] flex flex-col items-center gap-1';
+      btn.querySelector('span').className = 'font-display text-[11px] font-semibold text-cyan truncate w-full text-center';
+      setMode('studio');
+      showToast(`${name} lens applied`);
+    }
+
+    function triggerTransform() {
+      setMode('studio');
+      updateSplit(0);
+      showToast('AI Transformation complete!');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+    }
+  </script>
+
+
+</body></html>

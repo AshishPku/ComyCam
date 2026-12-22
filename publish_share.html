@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publish &amp; Share | Comicam</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#EAB308',
+        'success': '#15803D',
+        'warning': '#D97706',
+        'light-primary': '#5300B7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6D28D9',
+        'light-on-primary-container': '#DAC5FF',
+        'light-secondary': '#785A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDC425',
+        'light-on-secondary-container': '#6D5200',
+        'light-tertiary': '#6A3016',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#87462B',
+        'light-on-tertiary-container': '#FFC0A8',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#FDF8FF',
+        'light-on-background': '#1C1A28',
+        'light-surface': '#FDF8FF',
+        'light-surface-dim': '#DDD7EC',
+        'light-surface-bright': '#FDF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F1EBFF',
+        'light-surface-container-high': '#EBE5FA',
+        'light-surface-container-highest': '#E6DFF4',
+        'light-on-surface': '#1C1A28',
+        'light-surface-variant': '#E9DFF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7486',
+        'light-outline-variant': '#CCC3D7',
+        'light-inverse-surface': '#312E3E',
+        'light-inverse-on-surface': '#F4EEFF',
+        'light-inverse-primary': '#D3BBFF',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#3F008D',
+        'dark-primary-container': '#6D28D9',
+        'dark-on-primary-container': '#DAC5FF',
+        'dark-secondary': '#FFCA45',
+        'dark-on-secondary': '#3F2E00',
+        'dark-secondary-container': '#E4AE00',
+        'dark-on-secondary-container': '#5B4400',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#87462B',
+        'dark-on-tertiary-container': '#FFC0A8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#141120',
+        'dark-on-background': '#E6DFF4',
+        'dark-surface': '#141120',
+        'dark-surface-dim': '#141120',
+        'dark-surface-bright': '#3A3747',
+        'dark-surface-container-lowest': '#0F0C1A',
+        'dark-surface-container-low': '#1C1A28',
+        'dark-surface-container': '#201E2D',
+        'dark-surface-container-high': '#2B2837',
+        'dark-surface-container-highest': '#363343',
+        'dark-on-surface': '#E6DFF4',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D7',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#E6DFF4',
+        'dark-inverse-on-surface': '#312E3E',
+        'dark-inverse-primary': '#7331DF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Chivo Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+
+<style id='comicam-theme-refresh'>
+
+/* COMICAM LIGHT — visual layer only; original markup and JS interactions retained */
+:root{color-scheme:light;--cc-bg:#fffaf0;--cc-surface:#ffffff;--cc-ink:#20152e;--cc-muted:#756b7d;--cc-primary:#6d28d9;--cc-secondary:#ffca28;--cc-pop:#ff4f70;--cc-border:#eadff5;--cc-shadow:0 12px 34px rgba(66,35,100,.10)}
+html,body{background:#fffaf0!important;color:var(--cc-ink)!important}
+body{background-image:radial-gradient(ellipse at 8% 0%,rgba(255,207,74,.18),transparent 30%),radial-gradient(ellipse at 100% 10%,rgba(186,145,255,.16),transparent 28%)!important}
+header,nav,[role=tablist]{backdrop-filter:blur(18px)}
+header{border-color:var(--cc-border)!important}
+.bg-obsidian,.bg-paper,.bg-light-background,.bg-light-surface{background-color:var(--cc-bg)!important}
+.bg-panel,.bg-glass,.bg-light-surface-container,.bg-light-surface-container-low,.bg-light-surface-container-lowest{background-color:var(--cc-surface)!important}
+.text-ink,.text-white,.text-light-on-surface,.text-light-on-background{color:var(--cc-ink)!important}
+.text-muted,.text-light-on-surface-variant{color:var(--cc-muted)!important}
+.border-glass-border,.border-ink,.border-light-outline-variant{border-color:var(--cc-border)!important}
+.bg-cyan,.bg-zap,.bg-light-primary,.bg-light-primary-container{background:linear-gradient(135deg,#7c3aed,#a855f7)!important;color:white!important}
+.text-cyan,.text-coral,.text-light-primary{color:var(--cc-primary)!important}
+.bg-cream{background:#fff1c2!important}
+button{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+button:hover{filter:saturate(1.12);transform:translateY(-1px)}
+button[class*=bg-],a[class*=bg-]{box-shadow:0 5px 0 rgba(39,20,57,.12),0 10px 22px rgba(109,40,217,.12)}
+.rounded-xl,.rounded-2xl,.rounded-3xl{box-shadow:var(--cc-shadow)}
+input,textarea,select{background:#fff!important;color:var(--cc-ink)!important;border-color:var(--cc-border)!important}
+.shadow-comic,.shadow-comic-sm{box-shadow:4px 4px 0 #21152d!important}
+.bg-paper{background-color:#fffaf0!important}
+
+</style>
+<style id="comicam-android-board">:root{color-scheme:light}html,body{min-height:100%;background:#e9e5ef!important}body{margin:0!important;min-height:100vh!important;padding:58px 24px 42px!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;position:relative!important;background-image:radial-gradient(circle at 18% 8%,#fff,transparent 28%),radial-gradient(circle at 82% 80%,#d7c7f7,transparent 34%)!important}body:before{content:"COMICAM / ANDROID APP CONCEPT";position:absolute;top:22px;left:28px;font:800 11px Inter,Arial;letter-spacing:.18em;color:#675d73}body:after{content:"LIGHT THEME • 390 × 844";position:absolute;top:22px;right:28px;font:700 10px Inter,Arial;letter-spacing:.12em;color:#8b8294}body>div:first-child,body>main.app{width:390px!important;max-width:390px!important;height:min(844px,calc(100vh - 118px))!important;min-height:650px!important;max-height:844px!important;margin:0 auto!important;position:relative!important;overflow:hidden!important;border:9px solid #17141c!important;border-radius:43px!important;background:#fffaf1!important;box-shadow:0 0 0 1px #fff,0 24px 70px #24163b35!important}body>div:first-child{padding-top:18px!important}body>div:first-child>div{min-height:100%!important;max-height:100%!important;overflow:auto!important;scrollbar-width:none}body>div:first-child>div::-webkit-scrollbar{display:none}nav[aria-label="Main navigation"]{position:absolute!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important}img{display:block;max-width:100%;object-fit:cover}.bg-light-primary,.bg-light-primary-container,.bg-cobalt,.bg-cyan{background:linear-gradient(135deg,#7041d8,#a45cf5)!important;color:#fff!important}.text-light-primary,.text-cobalt{color:#7041d8!important}@media(max-width:480px){body{padding:40px 8px 16px!important}body:before{top:14px;left:12px;font-size:8px}body:after{top:14px;right:12px;font-size:8px}body>div:first-child,body>main.app{width:min(390px,100%)!important;border-width:6px!important;border-radius:34px!important;height:calc(100vh - 74px)!important}}</style></head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-[390px] min-h-[884px] bg-light-surface flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="create_ai_transformation_studio.html" aria-label="Back to Studio" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Publish Reel</h1>
+      <div class="w-10"></div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Thumbnail + Title/Caption -->
+      <section class="flex items-start gap-gutter-md">
+        <div class="relative w-24 aspect-[3/4] shrink-0 rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+          <img src="assets/hero-comic.svg" alt="Selected reel cover thumbnail" class="w-full h-full object-cover">
+          <span class="absolute bottom-gutter-xs inset-x-gutter-xs text-center py-0.5 rounded-full bg-light-inverse-surface/85 text-light-inverse-on-surface font-label text-label-sm" data-design-text-token="label-sm">Cover</span>
+        </div>
+
+        <div class="flex-1 flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="pub-title" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Title</label>
+            <input id="pub-title" type="text" value="Skate City Kickflip" class="w-full px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="pub-caption" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Caption</label>
+            <textarea id="pub-caption" rows="2" class="w-full px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">Golden hour kickflip turned into a comic panel.</textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hashtags -->
+      <section class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Hashtags</span>
+        <div class="flex flex-wrap items-center gap-gutter-xs" id="hashtag-list">
+          <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs pl-gutter-md pr-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-md">
+            <span data-design-text-token="label-md">#ComicamAI</span>
+            <button type="button" aria-label="Remove #ComicamAI" onclick="this.parentElement.remove()" class="text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+          <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs pl-gutter-md pr-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-md">
+            <span data-design-text-token="label-md">#GoldenComic</span>
+            <button type="button" aria-label="Remove #GoldenComic" onclick="this.parentElement.remove()" class="text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+          <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs pl-gutter-md pr-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-md">
+            <span data-design-text-token="label-md">#Skate</span>
+            <button type="button" aria-label="Remove #Skate" onclick="this.parentElement.remove()" class="text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+        </div>
+      </section>
+
+      <!-- Audience & Permissions -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Who can watch</p>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Select audience visibility</p>
+          </div>
+          <select aria-label="Audience selection" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">
+            <option>Everyone</option>
+            <option>Followers only</option>
+            <option>Only me</option>
+          </select>
+        </div>
+
+        <div class="h-px bg-light-outline-variant"></div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Allow comments</p>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Let viewers reply to this reel</p>
+          </div>
+          <input type="checkbox" checked aria-label="Allow comments" class="w-5 h-5 rounded text-light-primary border-light-outline-variant focus:ring-0">
+        </div>
+      </section>
+
+      <!-- External Share & Download -->
+      <section class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" onclick="showPubToast(&#39;Saved to device&#39;)" class="min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface inline-flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span data-design-text-token="label-md">Download</span>
+        </button>
+        <button type="button" onclick="showPubToast(&#39;Share link copied&#39;)" class="min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface inline-flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span>
+          <span data-design-text-token="label-md">Share Link</span>
+        </button>
+      </section>
+
+      <!-- Primary Publish CTA -->
+      <a href="reels.html" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">publish</span>
+        <span data-design-text-token="label-lg">Publish Reel</span>
+      </a>
+
+    </main>
+
+    <!-- Toast -->
+    <div id="pub-toast" hidden class="fixed bottom-gutter-lg left-1/2 -translate-x-1/2 z-40 px-gutter-md py-gutter-xs rounded-full bg-light-inverse-surface text-light-inverse-on-surface flex items-center gap-gutter-xs">
+      <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">check_circle</span>
+      <span id="pub-toast-text" class="font-label text-label-md" data-design-text-token="label-md">Done</span>
+    </div>
+
+  </div>
+
+  <script>
+    function showPubToast(msg) {
+      const t = document.getElementById('pub-toast');
+      document.getElementById('pub-toast-text').textContent = msg;
+      t.hidden = false;
+      setTimeout(() => { t.hidden = true; }, 2000);
+    }
+  </script>
+
+
+</body></html>

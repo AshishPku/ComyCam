@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#090713" />
+<title>Comicam — Make ordinary moments iconic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090713;--panel:#151124;--muted:#aaa4bd;--white:#fff;--pink:#ff4fc8;--violet:#9865ff;--cyan:#62e6ff;--lime:#d8ff72}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--white)}
+body{min-height:100svh;display:flex;justify-content:center;align-items:center;overflow-x:hidden}
+button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}
+.app{width:100%;max-width:440px;min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 10%,#34205e 0%,#17102d 34%,#090713 75%);display:flex;flex-direction:column;padding:24px 24px 26px}
+.glow{position:absolute;border-radius:50%;filter:blur(65px);pointer-events:none;opacity:.45}.glow.one{width:230px;height:230px;background:#873bff;top:4%;left:-90px}.glow.two{width:210px;height:210px;background:#ff3cb4;right:-110px;top:35%}
+.screen{position:relative;z-index:1;display:none;flex:1;flex-direction:column;min-height:calc(100svh - 50px);animation:rise .45s cubic-bezier(.2,.8,.2,1)}.screen.active{display:flex}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px Outfit,sans-serif;letter-spacing:-.5px}.brand-mark{width:36px;height:36px;border-radius:13px;background:linear-gradient(135deg,var(--pink),#8c55ff 65%,var(--cyan));display:grid;place-items:center;box-shadow:0 7px 25px #b13cff55}.brand-mark svg{width:22px}
+.splash{align-items:center;justify-content:space-between;text-align:center;padding-top:34px}.splash-top{align-self:stretch;display:flex;justify-content:center}.hero{width:100%;max-width:340px;position:relative;margin:auto 0 18px;display:grid;place-items:center;min-height:390px}
+.orbit{position:absolute;width:300px;height:300px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 80px #9a54ff22,inset 0 0 60px #a94fff12}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #ffffff20;border-radius:50%;inset:22px}.orbit:after{inset:48px}
+.phone{width:190px;height:310px;border:5px solid #ffffffd9;border-radius:34px;background:linear-gradient(155deg,#ff77ce,#9b64ff 52%,#35d9ed);padding:9px;transform:rotate(-7deg);box-shadow:0 28px 70px #0009,0 0 55px #ad4cff55;position:relative;z-index:2}
+.phone-inner{height:100%;border-radius:24px;background:linear-gradient(155deg,#30134f,#17112e 55%,#45174c);overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.phone-inner:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#ff72d5;filter:blur(35px);top:22px;left:8px;opacity:.7}
+.phone-top{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;font-size:9px;color:#fff9;z-index:2}
+.avatar{font-size:94px;filter:drop-shadow(0 10px 12px #0006);z-index:1;transform:translateY(5px)}
+.phone-caption{z-index:2;font:700 14px Outfit,sans-serif;background:#ffffffeb;color:#27113e;padding:7px 12px;border-radius:30px;transform:rotate(-5deg);margin-top:5px}
+.record{position:absolute;bottom:12px;width:36px;height:36px;border:3px solid #fff;border-radius:50%;z-index:2}
+.float{position:absolute;z-index:3;border:1px solid #ffffff35;background:#211837cc;backdrop-filter:blur(14px);border-radius:17px;padding:10px 13px;box-shadow:0 12px 35px #0005;font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.float.f1{top:50px;right:-2px;transform:rotate(7deg)}.float.f2{bottom:62px;left:-5px;transform:rotate(-8deg)}.float.f3{top:145px;left:-18px;transform:rotate(-5deg)}
+.spark{color:var(--lime);font-size:16px}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:13px}
+h1,h2,p{margin:0}.headline{font:800 clamp(36px,10vw,48px)/1.02 Outfit,sans-serif;letter-spacing:-1.8px;max-width:360px}.headline .grad{background:linear-gradient(95deg,#fff 5%,#ff9cde 48%,#9bdfff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#c2bad2;font-size:15px;line-height:1.65;max-width:330px;margin:16px auto 0}.splash-copy{margin-bottom:28px}
+.actions{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.primary{border:0;border-radius:17px;min-height:58px;padding:0 22px;background:linear-gradient(100deg,#ff4fc8,#a45bff 58%,#6b8cff);color:white;font-weight:700;font-size:15px;box-shadow:0 12px 30px #a14cff42;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .2s,filter .2s}
+.primary:hover{filter:brightness(1.08);transform:translateY(-2px)}.primary:active{transform:scale(.98)}
+.secondary{border:1px solid #ffffff25;background:#ffffff08;color:#eee9f8;border-radius:16px;min-height:52px;font-weight:600;cursor:pointer}.text-link{color:#c9c1d8;text-decoration:none;font-size:13px;margin-top:4px}.text-link strong{color:white}
+.footer-note{color:#8e879f;font-size:11px;margin-top:18px}
+.onboard{padding-top:10px;justify-content:space-between}.topbar{display:flex;align-items:center;justify-content:space-between;min-height:42px}.progress{display:flex;gap:6px}.bar{width:23px;height:5px;border-radius:20px;background:#ffffff27;transition:all .25s}.bar.on{width:36px;background:linear-gradient(90deg,var(--pink),var(--violet))}
+.skip{background:transparent;border:0;color:#c4bdd2;font-size:13px;font-weight:600;padding:9px;cursor:pointer}
+.art{height:min(49svh,410px);min-height:310px;position:relative;margin:14px -8px 18px;border-radius:30px;overflow:hidden;border:1px solid #ffffff20;background:linear-gradient(145deg,#251343,#17102b 60%,#311444);box-shadow:inset 0 0 70px #a34fff18}
+.art:before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:#a653ff66;filter:blur(65px);top:-70px;left:-60px}.art:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#ff4fc855;filter:blur(65px);bottom:-100px;right:-60px}
+.art-inner{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.showcase-phone{width:190px;height:280px;border:4px solid #ffffffd9;border-radius:30px;background:#fff;padding:7px;transform:rotate(-5deg);box-shadow:0 22px 55px #0008;position:relative}
+.showcase-screen{height:100%;border-radius:21px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(145deg,#ff9ad9,#9c75ff 55%,#4ed9ec)}
+.showcase-screen .emoji{font-size:104px;filter:drop-shadow(0 12px 10px #49205c66)}.showcase-screen .tag{position:absolute;bottom:15px;background:#fff;color:#28133c;border-radius:30px;padding:8px 12px;font:700 12px Outfit}
+.effect-pill{position:absolute;z-index:3;padding:10px 13px;border-radius:15px;background:#201631dc;border:1px solid #ffffff35;backdrop-filter:blur(10px);font-size:12px;font-weight:700;box-shadow:0 12px 28px #0005}.p1{top:48px;left:17px;transform:rotate(-7deg)}.p2{right:13px;top:115px;transform:rotate(6deg)}.p3{bottom:43px;left:20px;transform:rotate(4deg)}
+.art-icon{font-size:80px;filter:drop-shadow(0 12px 20px #0007)}.story-stack{display:flex;gap:10px;align-items:center;transform:rotate(-5deg)}.story-card{width:115px;height:190px;border-radius:20px;border:3px solid white;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;box-shadow:0 18px 35px #0006;font-size:50px}.story-card:nth-child(1){background:linear-gradient(160deg,#ffb0dc,#9d65ff);transform:translateY(15px)}.story-card:nth-child(2){background:linear-gradient(160deg,#75e6ff,#6d68ff);transform:translateY(-15px)}.story-card:nth-child(3){background:linear-gradient(160deg,#ffcf70,#ff5e9d);transform:translateY(15px)}.story-card small{font:700 10px Outfit;color:#26123a;background:#fff;padding:5px 8px;border-radius:20px}
+.collab{display:flex;align-items:center;gap:12px;transform:rotate(-4deg)}.bubble{width:100px;height:125px;border-radius:24px;border:3px solid #fff;display:grid;place-items:center;font-size:48px;box-shadow:0 15px 35px #0006}.bubble.a{background:linear-gradient(140deg,#ff85cb,#8b5cff)}.bubble.b{background:linear-gradient(140deg,#68e8f7,#5776ff)}.plus{font-size:26px;color:var(--lime);font-weight:800}
+.copy{padding:0 3px 8px}.copy h2{font:700 31px/1.12 Outfit,sans-serif;letter-spacing:-.8px}.copy p{color:#bcb4cc;font-size:14px;line-height:1.6;margin-top:11px;max-width:350px}
+.bottom{display:flex;flex-direction:column;gap:12px}.bottom .primary{min-height:56px}.bottom-row{display:flex;align-items:center;justify-content:space-between}.back{border:0;background:transparent;color:#bdb5ce;font-weight:600;padding:10px 0;cursor:pointer}.step-label{font-size:11px;color:#8f87a2;letter-spacing:1px;text-transform:uppercase}
+@media(min-width:600px){body{padding:24px}.app{min-height:min(900px,calc(100svh - 48px));border:1px solid #ffffff18;border-radius:34px;box-shadow:0 30px 100px #0009}.screen{min-height:calc(min(900px,100svh - 48px) - 50px)}}
+@media(max-height:740px){.hero{min-height:310px}.phone{height:260px;width:160px}.orbit{width:250px;height:250px}.avatar{font-size:78px}.art{height:40svh;min-height:250px}.showcase-phone{height:230px;width:160px}.showcase-screen .emoji{font-size:80px}.story-card{height:155px;width:95px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+
+<style id='comicam-theme-refresh'>
+
+/* COMICAM LIGHT — visual layer only; original markup and JS interactions retained */
+:root{color-scheme:light;--cc-bg:#fffaf0;--cc-surface:#ffffff;--cc-ink:#20152e;--cc-muted:#756b7d;--cc-primary:#6d28d9;--cc-secondary:#ffca28;--cc-pop:#ff4f70;--cc-border:#eadff5;--cc-shadow:0 12px 34px rgba(66,35,100,.10)}
+html,body{background:#fffaf0!important;color:var(--cc-ink)!important}
+body{background-image:radial-gradient(ellipse at 8% 0%,rgba(255,207,74,.18),transparent 30%),radial-gradient(ellipse at 100% 10%,rgba(186,145,255,.16),transparent 28%)!important}
+header,nav,[role=tablist]{backdrop-filter:blur(18px)}
+header{border-color:var(--cc-border)!important}
+.bg-obsidian,.bg-paper,.bg-light-background,.bg-light-surface{background-color:var(--cc-bg)!important}
+.bg-panel,.bg-glass,.bg-light-surface-container,.bg-light-surface-container-low,.bg-light-surface-container-lowest{background-color:var(--cc-surface)!important}
+.text-ink,.text-white,.text-light-on-surface,.text-light-on-background{color:var(--cc-ink)!important}
+.text-muted,.text-light-on-surface-variant{color:var(--cc-muted)!important}
+.border-glass-border,.border-ink,.border-light-outline-variant{border-color:var(--cc-border)!important}
+.bg-cyan,.bg-zap,.bg-light-primary,.bg-light-primary-container{background:linear-gradient(135deg,#7c3aed,#a855f7)!important;color:white!important}
+.text-cyan,.text-coral,.text-light-primary{color:var(--cc-primary)!important}
+.bg-cream{background:#fff1c2!important}
+button{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+button:hover{filter:saturate(1.12);transform:translateY(-1px)}
+button[class*=bg-],a[class*=bg-]{box-shadow:0 5px 0 rgba(39,20,57,.12),0 10px 22px rgba(109,40,217,.12)}
+.rounded-xl,.rounded-2xl,.rounded-3xl{box-shadow:var(--cc-shadow)}
+input,textarea,select{background:#fff!important;color:var(--cc-ink)!important;border-color:var(--cc-border)!important}
+.shadow-comic,.shadow-comic-sm{box-shadow:4px 4px 0 #21152d!important}
+.bg-paper{background-color:#fffaf0!important}
+
+</style>
+<style id="comicam-android-board">:root{color-scheme:light}html,body{min-height:100%;background:#e9e5ef!important}body{margin:0!important;min-height:100vh!important;padding:58px 24px 42px!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;position:relative!important;background-image:radial-gradient(circle at 18% 8%,#fff,transparent 28%),radial-gradient(circle at 82% 80%,#d7c7f7,transparent 34%)!important}body:before{content:"COMICAM / ANDROID APP CONCEPT";position:absolute;top:22px;left:28px;font:800 11px Inter,Arial;letter-spacing:.18em;color:#675d73}body:after{content:"LIGHT THEME • 390 × 844";position:absolute;top:22px;right:28px;font:700 10px Inter,Arial;letter-spacing:.12em;color:#8b8294}body>div:first-child,body>main.app{width:390px!important;max-width:390px!important;height:min(844px,calc(100vh - 118px))!important;min-height:650px!important;max-height:844px!important;margin:0 auto!important;position:relative!important;overflow:hidden!important;border:9px solid #17141c!important;border-radius:43px!important;background:#fffaf1!important;box-shadow:0 0 0 1px #fff,0 24px 70px #24163b35!important}body>div:first-child{padding-top:18px!important}body>div:first-child>div{min-height:100%!important;max-height:100%!important;overflow:auto!important;scrollbar-width:none}body>div:first-child>div::-webkit-scrollbar{display:none}nav[aria-label="Main navigation"]{position:absolute!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important}img{display:block;max-width:100%;object-fit:cover}.bg-light-primary,.bg-light-primary-container,.bg-cobalt,.bg-cyan{background:linear-gradient(135deg,#7041d8,#a45cf5)!important;color:#fff!important}.text-light-primary,.text-cobalt{color:#7041d8!important}@media(max-width:480px){body{padding:40px 8px 16px!important}body:before{top:14px;left:12px;font-size:8px}body:after{top:14px;right:12px;font-size:8px}body>div:first-child,body>main.app{width:min(390px,100%)!important;border-width:6px!important;border-radius:34px!important;height:calc(100vh - 74px)!important}}</style></head>
+<body>
+<main class="app" aria-label="Comicam welcome and onboarding">
+  <div class="glow one"></div><div class="glow two"></div>
+
+  <section class="screen splash active" id="splash">
+    <div class="splash-top"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2l1.2-1.5h4.6L15.5 6h2A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-9Z" stroke="white" stroke-width="1.7"/><circle cx="12" cy="13" r="3.5" stroke="white" stroke-width="1.7"/><path d="m18 3 .6 1.4L20 5l-1.4.6L18 7l-.6-1.4L16 5l1.4-.6L18 3Z" fill="#D8FF72"/></svg></span>com<strong>icam</strong></div></div>
+    <div class="hero" aria-hidden="true">
+      <div class="orbit"></div>
+      <div class="phone"><div class="phone-inner"><div class="phone-top"><span>9:41</span><span>● ● ●</span></div><div class="avatar">😎</div><div class="phone-caption">MAIN CHARACTER ENERGY</div><div class="record"></div></div></div>
+      <div class="float f1"><span class="spark">✦</span> AI magic</div><div class="float f2">😂 Instant comedy</div><div class="float f3">🎬 Your moment, remixed</div>
+    </div>
+    <div class="splash-copy"><div class="eyebrow">YOUR CAMERA. YOUR COMEDY.</div><h1 class="headline">Make ordinary<br><span class="grad">moments iconic.</span></h1><p class="sub">Shoot it. Remix it. Make everyone laugh. Turn your everyday clips into ridiculously fun AI creations.</p></div>
+    <div class="actions"><button class="primary" onclick="startOnboarding()">Let’s make magic <span aria-hidden="true">→</span></button><button class="secondary" onclick="goAuth()">I already have an account</button></div>
+    <p class="footer-note">A little camera. A lot of personality. ✨</p>
+  </section>
+
+  <section class="screen onboard" id="onboarding">
+    <header class="topbar"><div class="progress" aria-label="Onboarding progress"><span class="bar on" id="bar0"></span><span class="bar" id="bar1"></span><span class="bar" id="bar2"></span></div><button class="skip" onclick="goAuth()">Skip</button></header>
+    <div class="art" id="art" aria-hidden="true">
+      <div class="art-inner" id="art-inner"></div>
+    </div>
+    <div class="copy"><div class="eyebrow" id="eyebrow">01 / AI MAGIC</div><h2 id="slide-title">Your camera just got a glow-up.</h2><p id="slide-desc">Capture a moment or pick a clip. Comicam turns it into a fresh, funny creation with just a tap.</p></div>
+    <div class="bottom"><button class="primary" id="next" onclick="nextSlide()">Show me the magic <span>→</span></button><div class="bottom-row"><button class="back" id="back" onclick="prevSlide()" style="visibility:hidden">← Back</button><span class="step-label" id="step-label">01 — 03</span><button class="back" onclick="goAuth()">Skip intro</button></div></div>
+  </section>
+</main>
+<script>
+const slides=[
+ {eyebrow:"01 / AI MAGIC",title:"Your camera just got a glow-up.",desc:"Capture a moment or pick a clip. Comicam turns it into a fresh, funny creation with just a tap.",button:"Show me the magic",art:`<div class="showcase-phone"><div class="showcase-screen"><span class="emoji">🤪</span><span class="tag">COMIC MODE ON</span></div></div><span class="effect-pill p1">✨ AI transformation</span><span class="effect-pill p2">😂 1-tap effects</span><span class="effect-pill p3">⚡ Instant fun</span>`},
+ {eyebrow:"02 / FIND YOUR STYLE",title:"One clip. Endless personalities.",desc:"Go full cartoon, anime hero, meme legend or cinematic superstar. Try a new vibe whenever inspiration hits.",button:"That’s my vibe",art:`<div class="story-stack"><div class="story-card">🦸<small>HERO MODE</small></div><div class="story-card">👾<small>ANIME MODE</small></div><div class="story-card">🤣<small>MEME MODE</small></div></div><span class="effect-pill p1">🎨 Pick your universe</span><span class="effect-pill p3">✦ New looks to try</span>`},
+ {eyebrow:"03 / MAKE IT SOCIAL",title:"The fun gets better together.",desc:"Send your creations to friends, remix a moment and share your best clips with the Comicam community.",button:"Let’s get started",art:`<div class="collab"><div class="bubble a">😜</div><span class="plus">+</span><div class="bubble b">🤩</div></div><span class="effect-pill p1">💬 Send to your crew</span><span class="effect-pill p2">🎬 Share your Reels</span><span class="effect-pill p3">💜 Create memories</span>`}
+];
+let index=0;
+function startOnboarding(){document.getElementById("splash").classList.remove("active");document.getElementById("onboarding").classList.add("active");renderSlide()}
+function renderSlide(){
+ const s=slides[index];document.getElementById("eyebrow").textContent=s.eyebrow;document.getElementById("slide-title").textContent=s.title;document.getElementById("slide-desc").textContent=s.desc;document.getElementById("next").innerHTML=s.button+' <span>→</span>';document.getElementById("art-inner").innerHTML=s.art;document.getElementById("step-label").textContent=`0${index+1} — 03`;document.getElementById("back").style.visibility=index===0?"hidden":"visible";
+ slides.forEach((_,i)=>{const b=document.getElementById("bar"+i);b.classList.toggle("on",i<=index)});
+}
+function nextSlide(){if(index<slides.length-1){index++;renderSlide()}else goAuth()}
+function prevSlide(){if(index>0){index--;renderSlide()}}
+function goAuth(){window.location.href="authentication_profile_setup.html"}
+let startX=0;
+document.getElementById("art").addEventListener("touchstart",e=>{startX=e.changedTouches[0].screenX},{passive:true});
+document.getElementById("art").addEventListener("touchend",e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45){if(dx<0&&index<2){index++;renderSlide()}else if(dx>0&&index>0){index--;renderSlide()}}},{passive:true});
+document.addEventListener("keydown",e=>{if(!document.getElementById("onboarding").classList.contains("active"))return;if(e.key==="ArrowRight")nextSlide();if(e.key==="ArrowLeft")prevSlide()});
+</script>
+</body>
+</html>
