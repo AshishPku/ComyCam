@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - 'Prototype_V1.2026.1'
+
   workflow_dispatch:
 
 permissions:
@@ -29,19 +30,23 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: Prototype_V1.2026.1
-          fetch-depth: 0
-
-      - name: Verify Git
-        run: |
-          git rev-parse --show-object-format
-          git log -1 --oneline
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload HTML files
+      - name: Verify HTML files
+        run: |
+          echo "Checking repository files..."
+          ls -la
+          test -f index.html || {
+            echo "ERROR: index.html not found!"
+            exit 1
+          }
+
+      - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages
           path: .
 
       - name: Deploy to GitHub Pages
